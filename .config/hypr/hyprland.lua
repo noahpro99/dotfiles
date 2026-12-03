@@ -361,14 +361,14 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker --autocopy"))
 hl.bind(mainMod .. " + PERIOD", hl.dsp.exec_cmd("tofi-emoji -c ~/.config/tofi/configV --fuzzy-match true"))
 
 -- clipboard
-hl.bind("SUPER + V", hl.dsp.exec_cmd("cliphist list | tofi -c ~/.config/tofi/configV | cliphist decode | wl-copy"))
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region --freeze --output-folder ~/ss"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | tofi -c ~/.config/tofi/configV | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region --freeze --output-folder ~/ss"))
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region --freeze --output-folder ~/ss"))
 
 -- notifications
-hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("dunstctl history-pop"))
-hl.bind("SUPER + N", hl.dsp.exec_cmd("dunstctl close-all"))
-hl.bind("SUPER + H", hl.dsp.global("anomaly.hex:dictation"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("dunstctl history-pop"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("dunstctl close-all"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.global("anomaly.hex:dictation"))
 
 -- ##############################
 -- ### WINDOWS AND WORKSPACES ###
