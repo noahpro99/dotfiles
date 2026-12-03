@@ -444,6 +444,7 @@
     "dockerfile": true,
     "java": true,
     "go": true,
+    "nix": true,
   },
   "notebook.output.textLineLimit": 25,
   "python.analysis.completeFunctionParens": true,
@@ -857,4 +858,5 @@
   "claudeCode.hideOnboarding": true,
   "kotlin.languageServer.enabled": false,
   "kotlin.debugAdapter.enabled": false,
+  "ruff.enable": false,
 }

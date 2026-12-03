@@ -18,6 +18,7 @@
   };
 
   boot = {
+    tmp.cleanOnBoot = true;
     loader = {
       systemd-boot.enable = pkgs.lib.mkDefault true;
       efi.canTouchEfiVariables = pkgs.lib.mkDefault true;
@@ -183,6 +184,8 @@
       udiskie # for mounting drives automatically and gui
       pwvucontrol # gui for pipewire
       ghostty
+      libimobiledevice
+      usbutils
     ]
     ++ (
       let
@@ -283,6 +286,10 @@
   };
 
   services = {
+    journald.settings.Journal = {
+      SystemMaxUse = "500M";
+    };
+    usbmuxd.enable = true;
     flatpak.enable = true;
     pipewire = {
       enable = true;
@@ -355,6 +362,9 @@
         };
       };
     };
+  };
+  systemd.coredump.settings.Coredump = {
+    MaxUse = "500M";
   };
 
   system.stateVersion = "25.05"; # double check before changing this value https://nixos.org/nixos/options.html

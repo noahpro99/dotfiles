@@ -50,14 +50,10 @@ in
       easyeffects # pipewire audio effects / EQ
       vesktop
       discord
+      obsidian
       inputs.morpheus.packages.${pkgs.stdenv.hostPlatform.system}.default
       arrpc # standalone Discord RPC server (better Linux game detection than Vesktop's built-in)
-      # nixpkgs bug (1.18.0): binary needs libz.so.1 but zlib is missing from its RUNPATH
-      (localsend.overrideAttrs (old: {
-        postFixup = (old.postFixup or "") + ''
-          patchelf --add-rpath ${lib.makeLibraryPath [ zlib ]} $out/app/localsend/localsend_app
-        '';
-      }))
+      localsend
 
       # noah dev
       vscode
@@ -82,7 +78,7 @@ in
       steam
       protonup-qt # adds proton-ge to fix some games
       protontricks
-      r2modman
+      gale
 
       texliveTeTeX
       pandoc

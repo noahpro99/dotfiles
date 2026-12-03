@@ -91,11 +91,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795635582,
-        "narHash": "sha256-uSqQMaC8O7bN7mISZ4n5vFbSjiZnlOuxOcih2yaOgXo=",
+        "lastModified": 1796275365,
+        "narHash": "sha256-zoiEdy0pQcwvlM7J1/Kk3zy23G6J/eLE20jFP+cUC9M=",
         "owner": "noahpro99",
         "repo": "morpheus",
-        "rev": "5f69392772c0f270655f13326f0bb738200bbd64",
+        "rev": "2bea96d37bcd389d0900b8a723e8f1f308cee184",
         "type": "github"
       },
       "original": {
@@ -106,11 +106,11 @@
     },
     "nixos-unstable": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
