@@ -21,6 +21,8 @@
     claude-desktop.inputs.nixpkgs.follows = "nixos-unstable";
     morpheus.url = "github:noahpro99/morpheus";
     morpheus.inputs.nixpkgs.follows = "nixos-unstable";
+    hex.url = "github:anomalyco/hex";
+    hex.inputs.nixpkgs.follows = "nixos-unstable";
   };
 
   outputs =

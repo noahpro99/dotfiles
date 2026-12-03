@@ -61,6 +61,48 @@
         "type": "github"
       }
     },
+    "hex": {
+      "inputs": {
+        "home-manager": "home-manager",
+        "nixpkgs": [
+          "nixos-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796313449,
+        "narHash": "sha256-u/nKXYHzhAZYIpjHsd5hSTiT7rUK5fyF5+KdP/E006M=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "b7a115fa26f9c3abebc899cd969b95f0135f246e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "hex",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1787797243,
+        "narHash": "sha256-8+Q7NOB7RPajRjA4pbCDLzqH+MTjnG9x6LUPLfL2joA=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "99c9ec63390f1d8c14d95d9e8b17cc29cfbd4e11",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
     "hyprland-preview-share-picker": {
       "inputs": {
         "nixpkgs": [
@@ -91,11 +133,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796275365,
-        "narHash": "sha256-zoiEdy0pQcwvlM7J1/Kk3zy23G6J/eLE20jFP+cUC9M=",
+        "lastModified": 1796313889,
+        "narHash": "sha256-vLp6zlYSvM0l4VLdus7Spu9zV/xhe1Y8rHmnqOajgb8=",
         "owner": "noahpro99",
         "repo": "morpheus",
-        "rev": "2bea96d37bcd389d0900b8a723e8f1f308cee184",
+        "rev": "25e2996c123c3c0d38e877aabe44a11981dbf32e",
         "type": "github"
       },
       "original": {
@@ -145,6 +187,7 @@
         "aether": "aether",
         "claude-desktop": "claude-desktop",
         "flyline": "flyline",
+        "hex": "hex",
         "hyprland-preview-share-picker": "hyprland-preview-share-picker",
         "morpheus": "morpheus",
         "nixos-unstable": "nixos-unstable",

@@ -51,7 +51,7 @@ in
       vesktop
       discord
       obsidian
-      inputs.morpheus.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # inputs.morpheus.packages.${pkgs.stdenv.hostPlatform.system}.default
       arrpc # standalone Discord RPC server (better Linux game detection than Vesktop's built-in)
       localsend
 
@@ -69,6 +69,7 @@ in
       antigravity-ide
       antigravity-cli # provides `agy` CLI
       inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
+      opencode-desktop
 
       # games
       lunar-client
@@ -94,7 +95,8 @@ in
     ];
   };
 
-  programs.browserpass.enable = true;
+  imports = [ inputs.hex.nixosModules.default ];
+  programs.hex.enable = true;
 
   # Run standalone arrpc so Vesktop (built-in arRPC disabled) picks up game
   # activity over localhost. Better Linux/Steam detection than the bundled one.
