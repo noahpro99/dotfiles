@@ -2,13 +2,8 @@
 	helper = 
 	helper = !gh auth git-credential
 [user]
-	email = noahpro@gmail.com
-	name = noahpro
-[sendemail]
-  smtpServer = smtp.gmail.com
-  smtpServerPort = 587
-  smtpEncryption = tls
-  smtpUser = noahpro@gmail.com
+	email = slprovenzano@gmail.com
+	name = sethpro
 [core]
   editor = code --wait
   pager = bat --style=plain

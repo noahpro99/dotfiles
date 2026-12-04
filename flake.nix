@@ -3,12 +3,10 @@
     "nix-command"
     "flakes"
   ];
-  description = "Noah's dotfiles and reusable NixOS modules";
+  description = "Seth's dotfiles and reusable NixOS modules";
 
   inputs = {
     nixos-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    omenix.url = "github:noahpro99/omenix";
-    omenix.inputs.nixpkgs.follows = "nixos-unstable";
     tofi-emoji.url = "github:noahpro99/tofi-emoji";
     tofi-emoji.inputs.nixpkgs.follows = "nixos-unstable";
     aether.url = "github:noahpro99/aether/flake-v3";
@@ -88,45 +86,10 @@
       };
 
       nixosConfigurations = {
-        omen-16 = mkHost [
-          ./nixos/hosts/omen-16/hardware-configuration.nix
-          ./nixos/hosts/omen-16/hp-omen-16.nix
-          inputs.omenix.nixosModules.default
-        ];
 
-        envy-15 = mkHost [
-          ./nixos/hosts/envy-15/configuration.nix
-        ];
-
-        msi = mkHost [
-          ./nixos/hosts/msi/hardware-configuration.nix
-          ./nixos/hosts/msi/msi.nix
-        ];
-
-        macbook-air-a = mkServerHost "macbook-air-a" [
-          ./nixos/hosts/macbook/macbook-air-a/hardware-configuration.nix
-          ./nixos/hosts/macbook/macbook-air-a/configuration.nix
-          (
-            { pkgs, ... }:
-            {
-              environment.systemPackages = [
-                inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.simplex-chat
-              ];
-            }
-          )
-        ];
-
-        macbook-air-b = mkServerHost "macbook-air-b" [
-          ./nixos/hosts/macbook/macbook-air-b/hardware-configuration.nix
-          ./nixos/hosts/macbook/macbook-air-b/configuration.nix
-          {
-            swapDevices = [
-              {
-                device = "/swapfile";
-                size = 8192;
-              }
-            ];
-          }
+        violet = mkHost [
+          ./nixos/hosts/violet/hardware-configuration.nix
+          ./nixos/hosts/violet/voilet.nix
         ];
       };
     };

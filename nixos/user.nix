@@ -55,11 +55,9 @@ in
       arrpc # standalone Discord RPC server (better Linux game detection than Vesktop's built-in)
       localsend
 
-      # noah dev
+      # dev
       vscode
       zed-editor
-      rustup
-      sea-orm-cli
       claude-code
       opencode
       codex
@@ -87,11 +85,7 @@ in
       pinentry-tty # for gpg
       openconnect
       ocproxy
-      monero-cli
-      monero-gui
-      simplex-chat-desktop
       tor-browser
-      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.simplex-chat
     ];
   };
 

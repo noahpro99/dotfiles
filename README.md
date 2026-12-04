@@ -1,4 +1,4 @@
-# Noah's dotfiles
+# Seth's dotfiles
 
 <img alt="desktop" src="https://github.com/user-attachments/assets/2412edc3-df57-4efd-b11d-3500c75f7dac" />
 
