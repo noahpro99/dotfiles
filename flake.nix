@@ -88,7 +88,7 @@
 
         violet = mkHost [
           ./nixos/hosts/violet/hardware-configuration.nix
-          ./nixos/hosts/violet/voilet.nix
+          ./nixos/hosts/violet/violet.nix
         ];
       };
     };
