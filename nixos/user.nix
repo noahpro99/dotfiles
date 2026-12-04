@@ -89,8 +89,8 @@ in
     ];
   };
 
-  imports = [ inputs.hex.nixosModules.default ];
-  programs.hex.enable = true;
+# imports = [ inputs.hex.nixosModules.default ];
+# programs.hex.enable = true;
 
   # Run standalone arrpc so Vesktop (built-in arRPC disabled) picks up game
   # activity over localhost. Better Linux/Steam detection than the bundled one.
