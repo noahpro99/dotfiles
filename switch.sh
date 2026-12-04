@@ -39,6 +39,44 @@ if [ -z "$HOST" ]; then
   HOST="$(hostname)"
 fi
 
+# Nix's 'nix-command' and 'flakes' features are still experimental. A fresh
+# install may not have them enabled, which otherwise fails with an error
+# telling the user to pass a long CLI flag. Ask to enable them instead.
+nix_features="$(nix --extra-experimental-features nix-command config show experimental-features 2>/dev/null || true)"
+if [[ " $nix_features " != *" nix-command "* || " $nix_features " != *" flakes "* ]]; then
+  echo ":: This script needs Nix's experimental 'nix-command' and 'flakes' features."
+  if [ ! -t 0 ]; then
+    echo ":: Cannot ask for confirmation in a non-interactive shell." >&2
+    exit 1
+  fi
+
+  read -r -p ":: Enable them for your user? [y/N] " reply || reply=""
+  case "$reply" in
+    [yY] | [yY][eE][sS]) ;;
+    *)
+      echo ":: Aborted."
+      exit 1
+      ;;
+  esac
+
+  NIX_CONF="${XDG_CONFIG_HOME:-$HOME/.config}/nix/nix.conf"
+  mkdir -p "$(dirname "$NIX_CONF")"
+  if grep -qE '^[[:space:]]*experimental-features[[:space:]]*=' "$NIX_CONF" 2>/dev/null; then
+    current_features="$(sed -nE 's/^[[:space:]]*experimental-features[[:space:]]*=[[:space:]]*(.*)$/\1/p' "$NIX_CONF" | tail -n1)"
+    merged_features="$current_features"
+    for feature in nix-command flakes; do
+      [[ " $merged_features " == *" $feature "* ]] || merged_features="${merged_features:+$merged_features }$feature"
+    done
+    sed -i -E "s|^([[:space:]]*experimental-features[[:space:]]*=).*|\1 ${merged_features}|" "$NIX_CONF"
+  else
+    printf 'experimental-features = nix-command flakes\n' >>"$NIX_CONF"
+  fi
+
+  # Make the new setting visible to the rest of this run too.
+  export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}experimental-features = nix-command flakes"
+  echo ":: Enabled. Wrote $NIX_CONF"
+fi
+
 # Locate the host's hardware config, including hosts nested under a family
 # directory (e.g. nixos/hosts/macbook/macbook-air-a/).
 HARDWARE_CONFIG="$(
@@ -73,8 +111,6 @@ done &
 SUDO_KEEPALIVE_PID=$!
 trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
 
-echo ":: Restowing dotfiles..."
-stow . --no-folding
 
 if [ -d "$HOME/.local/bin" ]; then
   chmod +x "$HOME"/.local/bin/* 2>/dev/null || true
@@ -91,3 +127,6 @@ if command -v nh >/dev/null 2>&1; then
 else
   sudo nixos-rebuild switch --flake .#"$HOST"
 fi
+
+echo ":: Restowing dotfiles..."
+stow . --no-folding
