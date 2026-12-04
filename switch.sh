@@ -73,9 +73,6 @@ done &
 SUDO_KEEPALIVE_PID=$!
 trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
 
-echo ":: Restowing dotfiles..."
-stow . --no-folding
-
 if [ -d "$HOME/.local/bin" ]; then
   chmod +x "$HOME"/.local/bin/* 2>/dev/null || true
 fi
@@ -91,3 +88,6 @@ if command -v nh >/dev/null 2>&1; then
 else
   sudo nixos-rebuild switch --flake .#"$HOST"
 fi
+
+echo ":: Restowing dotfiles..."
+stow . --no-folding
