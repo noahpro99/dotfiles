@@ -72,6 +72,7 @@ in
       opencode-desktop
 
       # games
+      epic-games-launcher # official Epic Games Store launcher (Fortnite Linux beta)
       lunar-client
       prismlauncher
       obs-studio

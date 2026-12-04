@@ -69,11 +69,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796313449,
-        "narHash": "sha256-u/nKXYHzhAZYIpjHsd5hSTiT7rUK5fyF5+KdP/E006M=",
+        "lastModified": 1796322990,
+        "narHash": "sha256-KsMMAzyBJrQKaHnVVk+m9Z4C3zUL3Va5a7bF/SItmIU=",
         "owner": "anomalyco",
         "repo": "hex",
-        "rev": "b7a115fa26f9c3abebc899cd969b95f0135f246e",
+        "rev": "b252d5acccae61e6672b4df5bad79867ec2367ff",
         "type": "github"
       },
       "original": {
@@ -133,11 +133,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796313889,
-        "narHash": "sha256-vLp6zlYSvM0l4VLdus7Spu9zV/xhe1Y8rHmnqOajgb8=",
+        "lastModified": 1796321973,
+        "narHash": "sha256-kqkJwQXWPaODNtWeL/37YYqJSogi7eM3kt7Xda3JvC8=",
         "owner": "noahpro99",
         "repo": "morpheus",
-        "rev": "25e2996c123c3c0d38e877aabe44a11981dbf32e",
+        "rev": "a98f817c231b14b2866fadc902e34053b1c71ec6",
         "type": "github"
       },
       "original": {
