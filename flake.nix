@@ -27,7 +27,6 @@
     {
       self,
       nixos-unstable,
-      omenix,
       tofi-emoji,
       aether,
       hyprland-preview-share-picker,
