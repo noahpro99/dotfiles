@@ -68,6 +68,7 @@ in
       antigravity-cli # provides `agy` CLI
       inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
       opencode-desktop
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.openmouse-desktop # gaming mice / keyboards
 
       # games
       lunar-client
