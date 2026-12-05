@@ -85,6 +85,9 @@
         photocraft = import ./nixos/pkgs/photocraft.nix {
           pkgs = nixos-unstable.legacyPackages.x86_64-linux;
         };
+        openmouse-desktop = import ./nixos/pkgs/openmouse-desktop.nix {
+          pkgs = nixos-unstable.legacyPackages.x86_64-linux;
+        };
       };
 
       nixosConfigurations = {

@@ -28,7 +28,10 @@ in
     modesetting.enable = true;
     powerManagement.enable = true;
     powerManagement.finegrained = true;
-    open = false;
+    # NVIDIA recommends open kernel modules (nvidia-open / kernel-open) for
+    # Turing and newer, incl. Ada Lovelace (RTX 40-series) like the RTX 4060
+    # Laptop GPU. Closed modules were forced via `open = false`.
+    open = true;
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.latest;
     dynamicBoost.enable = true;

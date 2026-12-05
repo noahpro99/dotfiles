@@ -51,7 +51,7 @@ in
       vesktop
       discord
       obsidian
-      # inputs.morpheus.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.morpheus.packages.${pkgs.stdenv.hostPlatform.system}.default
       arrpc # standalone Discord RPC server (better Linux game detection than Vesktop's built-in)
       localsend
 
@@ -70,6 +70,7 @@ in
       antigravity-cli # provides `agy` CLI
       inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
       opencode-desktop
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.openmouse-desktop # gaming mice / keyboards
 
       # games
       epic-games-launcher # official Epic Games Store launcher (Fortnite Linux beta)
@@ -97,7 +98,10 @@ in
   };
 
   imports = [ inputs.hex.nixosModules.default ];
-  programs.hex.enable = true;
+  programs = {
+    hex.enable = true;
+    browserpass.enable = true;
+  };
 
   # Run standalone arrpc so Vesktop (built-in arRPC disabled) picks up game
   # activity over localhost. Better Linux/Steam detection than the bundled one.

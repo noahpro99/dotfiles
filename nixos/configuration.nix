@@ -116,6 +116,16 @@
   security.polkit.enable = true;
   security.rtkit.enable = true;
 
+  # OpenMouse Desktop: let the signed-in seat user reach mice over hidraw.
+  # Shipped via services.udev.packages as 69-openmouse-desktop.rules rather than
+  # services.udev.extraRules (99-local.rules), because TAG+="uaccess" must run
+  # before 73-seat-late.rules for udev's uaccess builtin to apply the ACL.
+  # (The app's own "Fix permissions" button writes into /etc/udev with pkexec,
+  # which does not work on NixOS.)
+  services.udev.packages = [
+    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.openmouse-desktop
+  ];
+
   # oo7-portal only declares UseIn=gnome, so route the Secret portal (used by
   # flatpaks) to it explicitly. This file shadows hyprland's own
   # hyprland-portals.conf, hence repeating its default.

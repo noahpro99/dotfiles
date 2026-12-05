@@ -368,7 +368,7 @@ hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region --freeze --output-folder ~/
 -- notifications
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("dunstctl history-pop"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("dunstctl close-all"))
-hl.bind(mainMod .. " + SPACE", hl.dsp.global("anomaly.hex:dictation"))
+hl.bind(mainMod .. " + GRAVE", hl.dsp.global("anomaly.hex:dictation"))
 hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("hex dictation cancel"))
 
 -- ##############################
